@@ -12,6 +12,8 @@ class InstitutionSeeder extends Seeder
         $attributes = [
             'name_en' => 'Dhaka Government Muslim High School',
             'name_bn' => 'ঢাকা সরকারি মুসলিম উচ্চ বিদ্যালয়',
+            'brand_name_en' => 'Pathshala SMS',
+            'brand_name_bn' => 'পাঠশালা এসএমএস',
             'board_affiliation' => 'Dhaka',
             'mpo_status' => true,
             'address' => '15 Bakshi Bazar Road, Dhaka-1211, Bangladesh',

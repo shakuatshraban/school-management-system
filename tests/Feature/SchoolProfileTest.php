@@ -127,6 +127,64 @@ it('updates the institution settings directly from /admin/settings', function ()
         ->and($updated->board_affiliation)->toBe('Rajshahi');
 });
 
+it('stores an editable portal brand name separate from the institution name', function () {
+    makeInstitution();
+
+    $this->actingAs(schoolAdmin())
+        ->put('/admin/settings', schoolPayload([
+            'brand_name_en' => 'Pathshala SMS',
+            'brand_name_bn' => 'পাঠশালা এসএমএস',
+        ]))
+        ->assertRedirect()
+        ->assertSessionHasNoErrors();
+
+    $school = Institution::current();
+
+    expect($school->brandNameEn())->toBe('Pathshala SMS')
+        ->and($school->brandNameBn())->toBe('পাঠশালা এসএমএস')
+        ->and($school->toPublicArray()['brand_name_en'])->toBe('Pathshala SMS');
+
+    auth()->logout();
+
+    $this->get('/login')->assertInertia(fn ($page) => $page
+        ->where('school.brand_name_en', 'Pathshala SMS')
+        ->where('school.brand_name_bn', 'পাঠশালা এসএমএস')
+    );
+});
+
+it('falls back to the institution name when the brand name is blank', function () {
+    makeInstitution(['name_en' => 'Test School', 'name_bn' => 'টেস্ট স্কুল']);
+
+    $school = Institution::current();
+
+    expect($school->brandNameEn())->toBe('Test School')
+        ->and($school->brandNameBn())->toBe('টেস্ট স্কুল');
+});
+
+it('updates public website content and the headmaster photo from settings', function () {
+    Storage::fake('public');
+    makeInstitution();
+
+    $this->actingAs(schoolAdmin())
+        ->put('/admin/settings', schoolPayload([
+            'hero_tagline' => 'A new tagline',
+            'about_en' => 'About the school in English.',
+            'office_hours' => 'Sunday to Thursday, 9:00 AM – 3:00 PM',
+            'headmaster_photo' => UploadedFile::fake()->image('headmaster.jpg', 200, 200),
+        ]))
+        ->assertRedirect()
+        ->assertSessionHasNoErrors();
+
+    $school = Institution::current();
+
+    expect($school->hero_tagline)->toBe('A new tagline')
+        ->and($school->about_en)->toBe('About the school in English.')
+        ->and($school->office_hours)->toBe('Sunday to Thursday, 9:00 AM – 3:00 PM')
+        ->and($school->headmaster_photo_path)->not->toBeNull();
+
+    Storage::disk('public')->assertExists($school->headmaster_photo_path);
+});
+
 it('redirects old /admin/settings/school to /admin/settings', function () {
     makeInstitution();
 

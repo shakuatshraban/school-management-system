@@ -7,8 +7,8 @@
     } catch (\Throwable) {
         $siteSchool = null;
     }
-    $siteLogo = $siteSchool?->logoUrl();
-    $siteTitle = $siteSchool?->name_en ?: config('app.name', 'Laravel');
+    $siteLogo = $siteSchool?->logoUrl() ?: '/logo.svg';
+    $siteTitle = $siteSchool?->brandNameEn() ?: config('app.name', 'Laravel');
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -25,10 +25,10 @@
             <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
             <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
             <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-            <link rel="manifest" href="/site.webmanifest">
         @endif
-        <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
-        <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+        <link rel="manifest" href="/site.webmanifest">
+        <meta name="theme-color" content="#11132E" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#0A0B1C" media="(prefers-color-scheme: dark)">
 
         <script>
             (function () {
@@ -46,7 +46,7 @@
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700|instrument-serif:400,400i" rel="stylesheet" />
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
         <title inertia>{{ $siteTitle }}</title>
         @viteReactRefresh

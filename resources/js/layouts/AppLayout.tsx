@@ -25,7 +25,7 @@ const dashboardByRole: Record<string, string> = {
 };
 
 export default function AppLayout({
-    brand = 'SMS App',
+    brand = 'Pathshala SMS',
     brandLogo = '',
     sticky = false,
     bordered = true,
@@ -39,12 +39,17 @@ export default function AppLayout({
             | {
                   name_en?: string | null;
                   name_bn?: string | null;
+                  brand_name_en?: string | null;
+                  brand_name_bn?: string | null;
                   logo_url?: string | null;
               }
             | undefined) ?? {};
     const user = auth?.user ?? null;
     const { t, bi } = useI18n();
-    const resolvedBrand = bi(school.name_en, school.name_bn) || brand;
+    const resolvedBrand =
+        bi(school.brand_name_en, school.brand_name_bn) ||
+        bi(school.name_en, school.name_bn) ||
+        brand;
     const resolvedBrandLogo = school.logo_url || brandLogo;
     const stacks = useStacks();
     const [, setTick] = useState(0);

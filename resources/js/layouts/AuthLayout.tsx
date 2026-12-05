@@ -13,7 +13,7 @@ interface AuthLayoutProps {
 }
 
 export default function AuthLayout({
-    brand = 'SMS App',
+    brand = 'Pathshala SMS',
     brandLogo = '',
     title = '',
     subtitle = '',
@@ -23,8 +23,11 @@ export default function AuthLayout({
     const page = usePage();
     const props = page.props as Record<string, unknown>;
     const { bi } = useI18n();
-    const school = (props.school as { name_en?: string | null; name_bn?: string | null; logo_url?: string | null } | undefined) ?? {};
-    const resolvedBrand = bi(school.name_en, school.name_bn) || brand;
+    const school = (props.school as { name_en?: string | null; name_bn?: string | null; brand_name_en?: string | null; brand_name_bn?: string | null; logo_url?: string | null } | undefined) ?? {};
+    const resolvedBrand =
+        bi(school.brand_name_en, school.brand_name_bn) ||
+        bi(school.name_en, school.name_bn) ||
+        brand;
     const resolvedBrandLogo = school.logo_url || brandLogo;
     const flash = (props.flash as { message?: string | null })?.message ?? null;
 

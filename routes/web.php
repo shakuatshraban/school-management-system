@@ -17,6 +17,7 @@ use App\Http\Controllers\FeeInvoiceController;
 use App\Http\Controllers\FeePaymentController;
 use App\Http\Controllers\FeeStructureController;
 use App\Http\Controllers\HomeworkController;
+use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LeaveRequestController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\NoticeController;
@@ -31,16 +32,9 @@ use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\SyllabusController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\UserManagementController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function (Request $request) {
-    if ($user = $request->user()) {
-        return redirect($user->dashboardRoute());
-    }
-
-    return redirect()->route('login');
-})->name('home');
+Route::get('/', [LandingController::class, 'index'])->name('home');
 
 Route::post('/locale', [LocaleController::class, 'update'])->name('locale.update');
 

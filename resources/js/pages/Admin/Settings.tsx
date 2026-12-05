@@ -18,6 +18,8 @@ type Field = {
 export interface MandatorySchool {
     name_en: string | null;
     name_bn: string | null;
+    brand_name_en?: string | null;
+    brand_name_bn?: string | null;
     eiin_number: number | string | null;
     board_affiliation: string | null;
     mpo_status: boolean;
@@ -28,6 +30,19 @@ export interface MandatorySchool {
     website: string | null;
     headmaster_name_en?: string | null;
     headmaster_name_bn?: string | null;
+    headmaster_speech?: string | null;
+    headmaster_photo_url?: string | null;
+    hero_tagline?: string | null;
+    about_en?: string | null;
+    about_bn?: string | null;
+    office_hours?: string | null;
+    contact_intro?: string | null;
+    footer_tagline?: string | null;
+    admission_info?: string | null;
+    admission_guidelines?: string | null;
+    fee_notes?: string | null;
+    lab_facilities?: string | null;
+    school_facilities?: string | null;
     logo_url: string | null;
 }
 
@@ -75,6 +90,8 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
     const [instForm, setInstForm] = useState({
         name_en: school?.name_en ?? '',
         name_bn: school?.name_bn ?? '',
+        brand_name_en: school?.brand_name_en ?? '',
+        brand_name_bn: school?.brand_name_bn ?? '',
         eiin_number: school?.eiin_number ?? '',
         board_affiliation: school?.board_affiliation ?? '',
         mpo_status: school?.mpo_status ?? false,
@@ -85,11 +102,26 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
         website: school?.website ?? '',
         headmaster_name_en: school?.headmaster_name_en ?? '',
         headmaster_name_bn: school?.headmaster_name_bn ?? '',
+        headmaster_speech: school?.headmaster_speech ?? '',
+        hero_tagline: school?.hero_tagline ?? '',
+        about_en: school?.about_en ?? '',
+        about_bn: school?.about_bn ?? '',
+        office_hours: school?.office_hours ?? '',
+        contact_intro: school?.contact_intro ?? '',
+        footer_tagline: school?.footer_tagline ?? '',
+        admission_info: school?.admission_info ?? '',
+        admission_guidelines: school?.admission_guidelines ?? '',
+        fee_notes: school?.fee_notes ?? '',
+        lab_facilities: school?.lab_facilities ?? '',
+        school_facilities: school?.school_facilities ?? '',
         remove_logo: false,
+        remove_headmaster_photo: false,
     });
 
     const [logoFile, setLogoFile] = useState<File | null>(null);
     const [logoPreview, setLogoPreview] = useState<string | null>(null);
+    const [headmasterPhotoFile, setHeadmasterPhotoFile] = useState<File | null>(null);
+    const [headmasterPhotoPreview, setHeadmasterPhotoPreview] = useState<string | null>(null);
     const [isSaving, setIsSaving] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -145,6 +177,17 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
         }
     }
 
+    function handleHeadmasterPhotoChange(e: React.ChangeEvent<HTMLInputElement>) {
+        const file = e.target.files?.[0] ?? null;
+        setHeadmasterPhotoFile(file);
+        if (file) {
+            setHeadmasterPhotoPreview(URL.createObjectURL(file));
+            setInstForm((prev) => ({ ...prev, remove_headmaster_photo: false }));
+        } else {
+            setHeadmasterPhotoPreview(null);
+        }
+    }
+
     function submitInstitution(e: React.FormEvent) {
         e.preventDefault();
         setIsSaving(true);
@@ -155,6 +198,7 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
                 ...instForm,
                 established_year: instForm.established_year || null,
                 logo: logoFile,
+                headmaster_photo: headmasterPhotoFile,
             },
             {
                 forceFormData: true,
@@ -166,10 +210,13 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
                     setErrors({});
                     setLogoFile(null);
                     setLogoPreview(null);
+                    setHeadmasterPhotoFile(null);
+                    setHeadmasterPhotoPreview(null);
                     setIsSaving(false);
                     setInstForm((prev) => ({
                         ...prev,
                         remove_logo: false,
+                        remove_headmaster_photo: false,
                     }));
                 },
             },
@@ -416,6 +463,58 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
                                     />
                                     {errors.headmaster_name_bn && <p className={errorClass}>{errors.headmaster_name_bn}</p>}
                                 </div>
+
+                                <div className="sm:col-span-2">
+                                    <label className={labelClass}>
+                                        {t('settings.headmaster_photo', {}, 'Headmaster / Principal Photo')}
+                                    </label>
+                                    <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-center">
+                                        <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-950">
+                                            {headmasterPhotoPreview ? (
+                                                <img
+                                                    src={headmasterPhotoPreview}
+                                                    alt="New headmaster photo preview"
+                                                    className="h-full w-full object-cover"
+                                                />
+                                            ) : school?.headmaster_photo_url && !instForm.remove_headmaster_photo ? (
+                                                <img
+                                                    key={school.headmaster_photo_url}
+                                                    src={school.headmaster_photo_url}
+                                                    alt="Current headmaster photo"
+                                                    className="h-full w-full object-cover"
+                                                />
+                                            ) : (
+                                                <AppIcon name="user" className="h-8 w-8 text-slate-300 dark:text-slate-600" />
+                                            )}
+                                        </div>
+                                        <div className="flex-1 space-y-2">
+                                            <input
+                                                type="file"
+                                                accept="image/png,image/jpeg,image/webp"
+                                                onChange={handleHeadmasterPhotoChange}
+                                                className="block w-full text-xs text-slate-500 file:mr-3 file:rounded-md file:border-0 file:bg-accent-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-accent-700 hover:file:bg-accent-100 dark:file:bg-slate-800 dark:file:text-slate-200"
+                                            />
+                                            {errors.headmaster_photo && <p className={errorClass}>{errors.headmaster_photo}</p>}
+                                            {school?.headmaster_photo_url && (
+                                                <label className="flex items-center gap-2 text-xs font-medium text-rose-600 dark:text-rose-400">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={instForm.remove_headmaster_photo}
+                                                        onChange={(e) => {
+                                                            setInstForm((prev) => ({ ...prev, remove_headmaster_photo: e.target.checked }));
+                                                            if (e.target.checked) {
+                                                                setHeadmasterPhotoPreview(null);
+                                                                setHeadmasterPhotoFile(null);
+                                                            }
+                                                        }}
+                                                        className="h-4 w-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500 dark:border-slate-700"
+                                                    />
+                                                    {t('settings.remove_headmaster_photo', {}, 'Remove headmaster photo')}
+                                                </label>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </section>
 
@@ -489,14 +588,213 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
                             </div>
                         </section>
 
-                        {/* Institutional Logo */}
+                        {/* Public Website Content */}
                         <section className={sectionClass}>
-                            <h2 className={sectionTitleClass}>{t('settings.logo', {}, 'Institutional Logo & Seal')}</h2>
+                            <h2 className={sectionTitleClass}>{t('settings.website_content_section', {}, 'Public Website Content')}</h2>
                             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                                This official emblem appears on student ID cards, exam admit cards, payment vouchers, marksheets, and report cards.
+                                {t('settings.website_content_desc', {}, 'These texts power the public landing page, admission circular, and fee information. Leave a field blank to hide it from the site.')}
                             </p>
 
-                            <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-start">
+                            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                                <div className="sm:col-span-2">
+                                    <label htmlFor="hero_tagline" className={labelClass}>
+                                        {t('settings.hero_tagline', {}, 'Hero Tagline')}
+                                    </label>
+                                    <input
+                                        id="hero_tagline"
+                                        type="text"
+                                        value={instForm.hero_tagline}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, hero_tagline: e.target.value }))}
+                                        placeholder="e.g. Nurturing minds since 1874 — knowledge, character, and service."
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="about_en" className={labelClass}>
+                                        {t('settings.about_en', {}, 'About the School (English)')}
+                                    </label>
+                                    <textarea
+                                        id="about_en"
+                                        rows={4}
+                                        value={instForm.about_en}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, about_en: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="about_bn" className={labelClass}>
+                                        {t('settings.about_bn', {}, 'About the School (Bangla)')}
+                                    </label>
+                                    <textarea
+                                        id="about_bn"
+                                        rows={4}
+                                        value={instForm.about_bn}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, about_bn: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="office_hours" className={labelClass}>
+                                        {t('settings.office_hours', {}, 'Office Hours')}
+                                    </label>
+                                    <textarea
+                                        id="office_hours"
+                                        rows={2}
+                                        value={instForm.office_hours}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, office_hours: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="footer_tagline" className={labelClass}>
+                                        {t('settings.footer_tagline', {}, 'Footer Tagline')}
+                                    </label>
+                                    <input
+                                        id="footer_tagline"
+                                        type="text"
+                                        value={instForm.footer_tagline}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, footer_tagline: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                    <label htmlFor="contact_intro" className={labelClass}>
+                                        {t('settings.contact_intro', {}, 'Contact Introduction')}
+                                    </label>
+                                    <textarea
+                                        id="contact_intro"
+                                        rows={2}
+                                        value={instForm.contact_intro}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, contact_intro: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="admission_info" className={labelClass}>
+                                        {t('settings.admission_info', {}, 'Admission Information')}
+                                    </label>
+                                    <textarea
+                                        id="admission_info"
+                                        rows={3}
+                                        value={instForm.admission_info}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, admission_info: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="admission_guidelines" className={labelClass}>
+                                        {t('settings.admission_guidelines', {}, 'Admission Guidelines')}
+                                    </label>
+                                    <textarea
+                                        id="admission_guidelines"
+                                        rows={3}
+                                        value={instForm.admission_guidelines}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, admission_guidelines: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="fee_notes" className={labelClass}>
+                                        {t('settings.fee_notes', {}, 'Fee Notes')}
+                                    </label>
+                                    <textarea
+                                        id="fee_notes"
+                                        rows={3}
+                                        value={instForm.fee_notes}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, fee_notes: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="lab_facilities" className={labelClass}>
+                                        {t('settings.lab_facilities', {}, 'Lab Facilities')}
+                                    </label>
+                                    <textarea
+                                        id="lab_facilities"
+                                        rows={3}
+                                        value={instForm.lab_facilities}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, lab_facilities: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="school_facilities" className={labelClass}>
+                                        {t('settings.school_facilities', {}, 'School Facilities')}
+                                    </label>
+                                    <textarea
+                                        id="school_facilities"
+                                        rows={3}
+                                        value={instForm.school_facilities}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, school_facilities: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="headmaster_speech" className={labelClass}>
+                                        {t('settings.headmaster_speech', {}, 'Headmaster’s Message')}
+                                    </label>
+                                    <textarea
+                                        id="headmaster_speech"
+                                        rows={3}
+                                        value={instForm.headmaster_speech}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, headmaster_speech: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* Brand Identity & Institutional Logo */}
+                        <section className={sectionClass}>
+                            <h2 className={sectionTitleClass}>{t('settings.brand_section', {}, 'Portal Brand & Institutional Logo')}</h2>
+                            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                                {t('settings.brand_section_desc', {}, 'The brand name appears in the site header, sign-in screen, and dashboard sidebar. Leave it blank to use the institution name. The official emblem is printed on student ID cards, exam admit cards, payment vouchers, marksheets, and report cards.')}
+                            </p>
+
+                            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                                <div>
+                                    <label htmlFor="brand_name_en" className={labelClass}>
+                                        {t('settings.brand_name_en', {}, 'Brand Name (English)')}
+                                    </label>
+                                    <input
+                                        id="brand_name_en"
+                                        type="text"
+                                        value={instForm.brand_name_en}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, brand_name_en: e.target.value }))}
+                                        placeholder="e.g. Pathshala SMS"
+                                        className={`${inputClass} ${errors.brand_name_en ? 'border-rose-500' : ''}`}
+                                    />
+                                    {errors.brand_name_en && <p className={errorClass}>{errors.brand_name_en}</p>}
+                                </div>
+
+                                <div>
+                                    <label htmlFor="brand_name_bn" className={labelClass}>
+                                        {t('settings.brand_name_bn', {}, 'Brand Name (Bangla)')}
+                                    </label>
+                                    <input
+                                        id="brand_name_bn"
+                                        type="text"
+                                        value={instForm.brand_name_bn}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, brand_name_bn: e.target.value }))}
+                                        placeholder="e.g. পাঠশালা এসএমএস"
+                                        className={`${inputClass} ${errors.brand_name_bn ? 'border-rose-500' : ''}`}
+                                    />
+                                    {errors.brand_name_bn && <p className={errorClass}>{errors.brand_name_bn}</p>}
+                                </div>
+                            </div>
+
+                            <div className="mt-6 flex flex-col gap-6 border-t border-slate-100 pt-6 sm:flex-row sm:items-start dark:border-slate-800">
                                 <div className="flex flex-col items-center gap-2">
                                     <div className="flex h-24 w-24 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 p-2 shadow-inner dark:border-slate-700 dark:bg-slate-950">
                                         {logoPreview ? (
@@ -517,7 +815,7 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
                                         )}
                                     </div>
                                     <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                                        {school?.logo_url && !instForm.remove_logo ? 'Uploaded Logo' : 'Default School Crest'}
+                                        {school?.logo_url && !instForm.remove_logo ? 'Uploaded Logo' : 'Default Brand Logo'}
                                     </span>
                                 </div>
 
@@ -529,7 +827,7 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
                                         <input
                                             id="logo_file"
                                             type="file"
-                                            accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                                            accept="image/png,image/jpeg,image/webp"
                                             onChange={handleLogoChange}
                                             className="mt-1 block w-full text-xs text-slate-500 file:mr-3 file:rounded-md file:border-0 file:bg-accent-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-accent-700 hover:file:bg-accent-100 dark:file:bg-slate-800 dark:file:text-slate-200"
                                         />
@@ -558,7 +856,7 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
                                     )}
 
                                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                                        Recommended: PNG or SVG with transparent background (square 300x300 px). Max size 2 MB.
+                                        Recommended: PNG, JPG, or WebP (square 300x300 px, transparent background). Max size 2 MB.
                                     </p>
                                 </div>
                             </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Head, useForm, usePage } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { useI18n } from '@/composables/useI18n';
 import AppIcon from '@/components/AppIcon';
 import AppLogo from '@/components/AppLogo';
@@ -9,40 +9,51 @@ import ThemeToggle from '@/components/ThemeToggle';
 interface PublicSchool {
     name_en?: string | null;
     name_bn?: string | null;
+    brand_name_en?: string | null;
+    brand_name_bn?: string | null;
     eiin_number?: string | number | null;
     logo_url?: string | null;
     phone?: string | null;
     email?: string | null;
+    address?: string | null;
+    website?: string | null;
     office_hours?: string | null;
+    headmaster_name_en?: string | null;
+    headmaster_name_bn?: string | null;
+    hero_tagline?: string | null;
+    about_en?: string | null;
+    about_bn?: string | null;
+    contact_intro?: string | null;
+    footer_tagline?: string | null;
 }
 
 const demoAccounts = [
     {
-        role: 'Admin',
+        roleKey: 'roles.admin',
         phone: '01711000000',
         password: 'password',
         dot: 'bg-rose-500',
     },
     {
-        role: 'Headmaster',
+        roleKey: 'roles.headmaster',
         phone: '01711000001',
         password: 'password',
         dot: 'bg-violet-500',
     },
     {
-        role: 'Teacher',
+        roleKey: 'roles.teacher',
         phone: '01711000002',
         password: 'password',
         dot: 'bg-emerald-500',
     },
     {
-        role: 'Student',
+        roleKey: 'roles.student',
         phone: '01711000003',
         password: 'password',
         dot: 'bg-sky-500',
     },
     {
-        role: 'Staff',
+        roleKey: 'roles.staff',
         phone: '01711000004',
         password: 'password',
         dot: 'bg-slate-400',
@@ -50,9 +61,9 @@ const demoAccounts = [
 ];
 
 const portalDirectory = [
-    { role: 'Students', scope: 'Results, fee invoices, admit cards & attendance' },
-    { role: 'Teachers', scope: 'Marks entry, routines & papers' },
-    { role: 'Administration', scope: 'Admissions & academic records' },
+    { roleKey: 'auth.directory_students', scopeKey: 'auth.directory_students_scope' },
+    { roleKey: 'auth.directory_teachers', scopeKey: 'auth.directory_teachers_scope' },
+    { roleKey: 'auth.directory_admin', scopeKey: 'auth.directory_admin_scope' },
 ];
 
 export default function Login() {
@@ -63,6 +74,17 @@ export default function Login() {
     const school = (props.school as PublicSchool) ?? {};
     const schoolName =
         bi(school.name_en, school.name_bn) || 'School Management System';
+    const brandName =
+        bi(school.brand_name_en, school.brand_name_bn) || schoolName;
+    const heroTagline = school.hero_tagline?.trim();
+    const contactIntro = school.contact_intro?.trim();
+    const footerTagline =
+        school.footer_tagline?.trim() || t('landing.footer_tagline');
+    const websiteHref = school.website
+        ? school.website.startsWith('http')
+            ? school.website
+            : `https://${school.website}`
+        : null;
 
     const flash = {
         message: (props.flash as { message?: string | null })?.message ?? null,
@@ -93,7 +115,7 @@ export default function Login() {
 
     return (
         <div className="flex min-h-screen w-full flex-col bg-white text-slate-900 transition-colors duration-200 lg:grid lg:grid-cols-12 dark:bg-slate-950 dark:text-slate-100">
-            <Head title={t('nav.login')} />
+            <Head title={`${t('nav.login')} — ${brandName}`} />
 
             {/* Left Institutional Wing (Desktop) */}
             <aside className="relative hidden flex-col justify-between overflow-hidden bg-[#11132E] p-10 text-white lg:col-span-6 lg:flex xl:px-16 xl:py-14 2xl:px-20">
@@ -117,13 +139,13 @@ export default function Login() {
                         <div className="flex items-center gap-3.5">
                             <AppLogo
                                 src={school.logo_url}
-                                name={schoolName}
+                                name={brandName}
                                 size="lg"
                                 className="shrink-0 ring-2 ring-amber-400/40"
                             />
                             <div className="h-7 w-px bg-white/15" aria-hidden="true" />
                             <span className="text-xs font-medium tracking-wide text-indigo-200/80">
-                                Academic Portal
+                                {t('auth.academic_portal')}
                             </span>
                         </div>
 
@@ -138,23 +160,35 @@ export default function Login() {
                     {/* Editorial Display Title & Hairline Ledger */}
                     <div className="relative z-10 my-auto py-8">
                         <h2 className="font-serif text-4xl leading-[1.08] font-normal tracking-tight text-white xl:text-[44px]">
-                            {schoolName}
+                            {brandName}
                         </h2>
                         <p className="mt-4 max-w-md text-sm leading-relaxed text-indigo-200/80">
                             {t('auth.sign_in_subtitle', { school: schoolName })}
                         </p>
 
+                        {heroTagline && (
+                            <p className="mt-3 max-w-md font-serif text-base leading-snug text-amber-200/80 italic">
+                                {heroTagline}
+                            </p>
+                        )}
+
+                        {contactIntro && (
+                            <p className="mt-4 max-w-md text-xs leading-relaxed text-indigo-200/60">
+                                {contactIntro}
+                            </p>
+                        )}
+
                         <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
                             {portalDirectory.map((entry) => (
                                 <div
-                                    key={entry.role}
+                                    key={entry.roleKey}
                                     className="flex items-baseline justify-between gap-4 py-3 text-sm"
                                 >
                                     <span className="font-medium text-white">
-                                        {entry.role}
+                                        {t(entry.roleKey)}
                                     </span>
                                     <span className="text-right text-xs text-indigo-200/70">
-                                        {entry.scope}
+                                        {t(entry.scopeKey)}
                                     </span>
                                 </div>
                             ))}
@@ -181,8 +215,25 @@ export default function Login() {
                                 <span>{school.office_hours}</span>
                             </span>
                         )}
+                        {school.address && (
+                            <span className="inline-flex items-center gap-1.5">
+                                <AppIcon name="home" className="h-3.5 w-3.5 text-amber-400" />
+                                <span>{school.address}</span>
+                            </span>
+                        )}
+                        {school.website && websiteHref && (
+                            <a
+                                href={websiteHref}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1.5 transition hover:text-white"
+                            >
+                                <AppIcon name="globe" className="h-3.5 w-3.5 text-amber-400" />
+                                <span>{school.website}</span>
+                            </a>
+                        )}
                         {!school.phone && !school.email && !school.office_hours && (
-                            <span>Total School Management System</span>
+                            <span>{schoolName}</span>
                         )}
                     </div>
                 </aside>
@@ -194,13 +245,13 @@ export default function Login() {
                         <div className="flex min-w-0 items-center gap-3 lg:hidden">
                             <AppLogo
                                 src={school.logo_url}
-                                name={schoolName}
+                                name={brandName}
                                 size="md"
                                 className="shrink-0"
                             />
                             <div className="min-w-0">
                                 <span className="block truncate font-serif text-lg leading-tight text-slate-900 dark:text-slate-100">
-                                    {schoolName}
+                                    {brandName}
                                 </span>
                                 {school.eiin_number && (
                                     <span className="block text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400">
@@ -211,6 +262,16 @@ export default function Login() {
                         </div>
 
                         <div className="ml-auto flex shrink-0 items-center gap-2">
+                            <Link
+                                href="/"
+                                className="mr-2 hidden items-center gap-1.5 text-xs font-medium text-slate-500 transition hover:text-slate-900 lg:inline-flex dark:text-slate-400 dark:hover:text-slate-100"
+                            >
+                                <AppIcon
+                                    name="arrow-left"
+                                    className="h-3.5 w-3.5"
+                                />
+                                {t('landing.back_home')}
+                            </Link>
                             <LanguageSwitcher variant="dashboard" />
                             <ThemeToggle />
                         </div>
@@ -356,7 +417,7 @@ export default function Login() {
                                     onClick={() => setShowDemoAccounts(!showDemoAccounts)}
                                     className="flex w-full items-center justify-between text-xs font-medium text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
                                 >
-                                    <span>Quick demo accounts</span>
+                                    <span>{t('auth.quick_demo_accounts')}</span>
                                     <AppIcon
                                         name={showDemoAccounts ? 'chevron-up' : 'chevron-down'}
                                         className="h-4 w-4"
@@ -382,7 +443,7 @@ export default function Login() {
                                                         <span
                                                             className={`h-1.5 w-1.5 rounded-full ${demo.dot}`}
                                                         />
-                                                        {demo.role}
+                                                        {t(demo.roleKey)}
                                                     </span>
                                                     <span className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
                                                         {demo.phone}
@@ -408,6 +469,7 @@ export default function Login() {
                                     )}
                                     {school.email && (
                                         <>
+                                            {' '}
                                             {t('auth.or')}{' '}
                                             <span className="font-semibold text-slate-700 dark:text-slate-300">
                                                 {school.email}
@@ -420,8 +482,11 @@ export default function Login() {
                         </div>
                     </main>
 
-                    <footer className="px-5 py-5 text-center text-xs text-slate-400 sm:px-8 lg:px-12 lg:text-right dark:text-slate-500">
-                        &copy; {new Date().getFullYear()} {schoolName}
+                    <footer className="flex flex-col gap-1.5 px-5 py-5 text-center text-xs text-slate-400 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:text-left dark:text-slate-500">
+                        <p className="mx-auto max-w-md lg:mx-0">{footerTagline}</p>
+                        <p>
+                            &copy; {new Date().getFullYear()} {brandName}
+                        </p>
                     </footer>
             </div>
         </div>

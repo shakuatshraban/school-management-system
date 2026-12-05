@@ -22,6 +22,8 @@ interface DashboardLayoutProps {
 interface SchoolBrand {
     name_en?: string | null;
     name_bn?: string | null;
+    brand_name_en?: string | null;
+    brand_name_bn?: string | null;
     logo_url?: string | null;
 }
 
@@ -38,7 +40,7 @@ const defaultSidebar: SidebarConfig = [
 ];
 
 export default function DashboardLayout({
-    brand = 'SMS App',
+    brand = 'Pathshala SMS',
     brandLogo = '',
     notificationCount = 0,
     children,
@@ -56,7 +58,10 @@ export default function DashboardLayout({
     const school = (props.school as SchoolBrand) ?? {};
     const authUser = (props.auth as { user?: { role?: string } | null } | undefined)?.user ?? null;
     const isAdmin = authUser?.role === 'admin';
-    const brandName = bi(school.name_en, school.name_bn) || brand;
+    const brandName =
+        bi(school.brand_name_en, school.brand_name_bn) ||
+        bi(school.name_en, school.name_bn) ||
+        brand;
     const sidebarTitle = isAdmin ? 'Admin' : brandName;
     const brandLogoUrl = school.logo_url || brandLogo;
 

@@ -2,12 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { Head, router, usePage, Link } from '@inertiajs/react';
 import DashboardLayout from '@/layouts/DashboardLayout';
 import AppIcon from '@/components/AppIcon';
+import { DefaultLogoEmblem } from '@/components/AppLogo';
 import { useSidebarStack } from '@/composables/useNavStack';
 import type { SidebarConfig } from '@/types/sidebar';
 
 export interface MandatorySchoolProfile {
     name_en: string | null;
     name_bn: string | null;
+    brand_name_en?: string | null;
+    brand_name_bn?: string | null;
     eiin_number: number | string | null;
     board_affiliation: string | null;
     mpo_status: boolean;
@@ -39,6 +42,8 @@ export default function SchoolProfile({ sidebar, school }: SchoolProfileProps) {
     const [form, setForm] = useState({
         name_en: school.name_en ?? '',
         name_bn: school.name_bn ?? '',
+        brand_name_en: school.brand_name_en ?? '',
+        brand_name_bn: school.brand_name_bn ?? '',
         eiin_number: school.eiin_number ?? '',
         board_affiliation: school.board_affiliation ?? '',
         mpo_status: school.mpo_status ?? false,
@@ -328,14 +333,46 @@ export default function SchoolProfile({ sidebar, school }: SchoolProfileProps) {
                         </div>
                     </section>
 
-                    {/* Institutional Logo */}
+                    {/* Brand Identity & Institutional Logo */}
                     <section className={sectionClass}>
-                        <h2 className={sectionTitleClass}>Institutional Logo &amp; Seal</h2>
+                        <h2 className={sectionTitleClass}>Portal Brand &amp; Institutional Logo</h2>
                         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                            This emblem is placed on student ID cards, payment vouchers, marksheets, and report cards.
+                            The brand name appears in the site header, sign-in screen, and dashboard sidebar. Leave it blank to use the institution name. The emblem is placed on student ID cards, payment vouchers, marksheets, and report cards.
                         </p>
 
-                        <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-start">
+                        <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                            <div>
+                                <label htmlFor="brand_name_en" className={labelClass}>
+                                    Brand Name (English)
+                                </label>
+                                <input
+                                    id="brand_name_en"
+                                    type="text"
+                                    value={form.brand_name_en}
+                                    onChange={(e) => setForm((prev) => ({ ...prev, brand_name_en: e.target.value }))}
+                                    placeholder="e.g. Pathshala SMS"
+                                    className={`${inputClass} ${errors.brand_name_en ? 'border-rose-500' : ''}`}
+                                />
+                                {errors.brand_name_en && <p className={errorClass}>{errors.brand_name_en}</p>}
+                            </div>
+
+                            <div>
+                                <label htmlFor="brand_name_bn" className={labelClass}>
+                                    Brand Name (Bangla)
+                                </label>
+                                <input
+                                    id="brand_name_bn"
+                                    type="text"
+                                    value={form.brand_name_bn}
+                                    onChange={(e) => setForm((prev) => ({ ...prev, brand_name_bn: e.target.value }))}
+                                    placeholder="e.g. পাঠশালা এসএমএস"
+                                    className={`${inputClass} ${errors.brand_name_bn ? 'border-rose-500' : ''}`}
+                                />
+                                {errors.brand_name_bn && <p className={errorClass}>{errors.brand_name_bn}</p>}
+                            </div>
+                        </div>
+
+                        <div className="mt-6 flex flex-col gap-6 border-t border-slate-100 pt-6 sm:flex-row sm:items-start dark:border-slate-800">
                             <div className="flex flex-col items-center gap-2">
                                 <div className="flex h-24 w-24 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 p-2 shadow-inner dark:border-slate-700 dark:bg-slate-950">
                                     {logoPreview ? (
@@ -351,7 +388,7 @@ export default function SchoolProfile({ sidebar, school }: SchoolProfileProps) {
                                             className="max-h-full max-w-full object-contain"
                                         />
                                     ) : (
-                                        <AppIcon name="cog" className="h-10 w-10 text-slate-300 dark:text-slate-600" />
+                                        <DefaultLogoEmblem className="h-16 w-16 rounded-xl" />
                                     )}
                                 </div>
                                 <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -367,7 +404,7 @@ export default function SchoolProfile({ sidebar, school }: SchoolProfileProps) {
                                     <input
                                         id="logo"
                                         type="file"
-                                        accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                                        accept="image/png,image/jpeg,image/webp"
                                         onChange={handleLogoChange}
                                         className="mt-1 block w-full text-xs text-slate-500 file:mr-3 file:rounded-md file:border-0 file:bg-accent-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-accent-700 hover:file:bg-accent-100 dark:file:bg-slate-800 dark:file:text-slate-200"
                                     />
@@ -396,7 +433,7 @@ export default function SchoolProfile({ sidebar, school }: SchoolProfileProps) {
                                 )}
 
                                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                                    Recommended: PNG or SVG with transparent background (square 300x300 px). Max size 2 MB.
+                                    Recommended: PNG, JPG, or WebP (square 300x300 px, transparent background). Max size 2 MB.
                                 </p>
                             </div>
                         </div>

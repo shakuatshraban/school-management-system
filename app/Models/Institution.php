@@ -86,6 +86,19 @@ class Institution extends Model
     }
 
     /**
+     * Short product/portal brand. Falls back to the official school name.
+     */
+    public function brandNameEn(): ?string
+    {
+        return filled($this->brand_name_en) ? $this->brand_name_en : $this->name_en;
+    }
+
+    public function brandNameBn(): ?string
+    {
+        return filled($this->brand_name_bn) ? $this->brand_name_bn : $this->name_bn;
+    }
+
+    /**
      * @return list<array{label: string, href: string, enabled: bool}>
      */
     public static function defaultNavMenu(): array
@@ -228,6 +241,8 @@ class Institution extends Model
             'id' => $this->id,
             'name_en' => $this->name_en,
             'name_bn' => $this->name_bn,
+            'brand_name_en' => $this->brandNameEn(),
+            'brand_name_bn' => $this->brandNameBn(),
             'eiin_number' => $this->eiin_number,
             'board_affiliation' => $this->board_affiliation,
             'mpo_status' => (bool) $this->mpo_status,
@@ -239,6 +254,18 @@ class Institution extends Model
             'headmaster_name_en' => $this->headmaster_name_en,
             'headmaster_name_bn' => $this->headmaster_name_bn,
             'headmaster_photo_url' => $this->headmasterPhotoUrl(),
+            'headmaster_speech' => $this->headmaster_speech,
+            'hero_tagline' => $this->hero_tagline,
+            'about_en' => $this->about_en,
+            'about_bn' => $this->about_bn,
+            'office_hours' => $this->office_hours,
+            'contact_intro' => $this->contact_intro,
+            'footer_tagline' => $this->footer_tagline,
+            'admission_info' => $this->admission_info,
+            'admission_guidelines' => $this->admission_guidelines,
+            'fee_notes' => $this->fee_notes,
+            'lab_facilities' => $this->lab_facilities,
+            'school_facilities' => $this->school_facilities,
             'logo_url' => $this->logoUrl(),
         ];
     }
@@ -252,6 +279,8 @@ class Institution extends Model
     {
         return [
             ...$this->toPublicArray(),
+            'brand_name_en' => $this->brand_name_en,
+            'brand_name_bn' => $this->brand_name_bn,
             'logo_path' => $this->logo_path,
         ];
     }

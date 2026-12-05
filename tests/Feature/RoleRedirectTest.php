@@ -4,11 +4,12 @@ use App\Enums\UserRole;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('redirects guests to the login page at the root route', function () {
+it('renders the landing page for guests at the root route', function () {
     makeInstitution();
 
     $this->get('/')
-        ->assertRedirect(route('login'));
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->component('Landing'));
 });
 
 it('redirects authenticated users to their dashboard at the root route', function (string $role) {

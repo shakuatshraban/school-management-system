@@ -19,7 +19,12 @@ class SchoolProfileController extends Controller
         $school = Institution::current();
         $validated = $request->validated();
 
-        unset($validated['logo'], $validated['remove_logo']);
+        unset(
+            $validated['logo'],
+            $validated['remove_logo'],
+            $validated['headmaster_photo'],
+            $validated['remove_headmaster_photo'],
+        );
 
         if ($request->boolean('remove_logo') && $school->logo_path) {
             Storage::disk('public')->delete($school->logo_path);
@@ -31,6 +36,18 @@ class SchoolProfileController extends Controller
                 Storage::disk('public')->delete($school->logo_path);
             }
             $validated['logo_path'] = $request->file('logo')->store('school', 'public');
+        }
+
+        if ($request->boolean('remove_headmaster_photo') && $school->headmaster_photo_path) {
+            Storage::disk('public')->delete($school->headmaster_photo_path);
+            $validated['headmaster_photo_path'] = null;
+        }
+
+        if ($request->hasFile('headmaster_photo')) {
+            if ($school->headmaster_photo_path) {
+                Storage::disk('public')->delete($school->headmaster_photo_path);
+            }
+            $validated['headmaster_photo_path'] = $request->file('headmaster_photo')->store('school/headmaster', 'public');
         }
 
         $validated['mpo_status'] = $request->boolean('mpo_status');

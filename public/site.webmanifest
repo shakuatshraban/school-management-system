@@ -1,7 +1,14 @@
 {
-  "name": "School Management System",
-  "short_name": "SMS",
+  "name": "Pathshala SMS",
+  "short_name": "Pathshala",
+  "description": "School management portal for admissions, attendance, examinations, results and fees.",
   "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "/favicon-16x16.png",
       "sizes": "16x16",
@@ -18,7 +25,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#4f46e5",
-  "background_color": "#ffffff",
+  "theme_color": "#11132E",
+  "background_color": "#F7F3E8",
   "display": "standalone"
 }
