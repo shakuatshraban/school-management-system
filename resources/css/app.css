@@ -27,44 +27,46 @@
     --color-accent-950: oklch(0.18 0.082 280);
 }
 
-/* Landing page theme tokens — a rice-paper, ink and brass palette.
+/* Landing page theme tokens — a cool paper, ink and steel-blue palette.
    Everything on the public landing page reads from these so light and dark
    stay in step, and the landing can be retuned without touching markup. */
 :root {
-    --lp-paper: #f6f0e1;
-    --lp-paper-soft: #fdf9f0;
-    --lp-paper-deep: #ece1c8;
-    --lp-ink: #0e1226;
-    --lp-ink-soft: #181d38;
-    --lp-brass: #8a6416;
-    --lp-brass-soft: #c39d54;
-    --lp-line: rgb(14 18 38 / 0.14);
-    --lp-muted: rgb(14 18 38 / 0.66);
-    --lp-faint: rgb(14 18 38 / 0.6);
-    --lp-card: #10152b;
-    --lp-card-ink: #f3ecdb;
-    --lp-brass-tint: rgb(138 100 22 / 0.1);
-    --lp-brass-tint-strong: rgb(138 100 22 / 0.18);
-    --lp-night: #0b0f20;
-    --lp-night-soft: #141a33;
-    --lp-night-ink: #f2ecdd;
+    --lp-paper: #e8edf2;
+    --lp-paper-soft: #f4f7fa;
+    --lp-paper-deep: #dbe2e9;
+    --lp-ink: #1d2227;
+    --lp-ink-soft: #2b3138;
+    --lp-accent: #2b5c8a;
+    --lp-accent-soft: #4d81ae;
+    --lp-line: rgb(29 34 39 / 0.15);
+    --lp-muted: rgb(29 34 39 / 0.68);
+    --lp-faint: rgb(29 34 39 / 0.64);
+    --lp-card: #20262c;
+    --lp-card-ink: #f1f4f6;
+    --lp-accent-tint: rgb(43 92 138 / 0.08);
+    --lp-accent-tint-strong: rgb(43 92 138 / 0.16);
+    --lp-night: #14181c;
+    --lp-night-soft: #1f252b;
+    --lp-night-ink: #f0f3f5;
+    --lp-glow: rgb(66 106 146 / 0.16);
 }
 
 .dark {
-    --lp-paper: #080a16;
-    --lp-paper-soft: #0d1020;
-    --lp-paper-deep: #151a31;
-    --lp-ink: #f3ecdb;
-    --lp-ink-soft: #fbf6ea;
-    --lp-brass: #d9b268;
-    --lp-brass-soft: #e6c98c;
-    --lp-line: rgb(243 236 219 / 0.14);
-    --lp-muted: rgb(243 236 219 / 0.64);
-    --lp-faint: rgb(243 236 219 / 0.5);
-    --lp-card: #0f142a;
-    --lp-card-ink: #f3ecdb;
-    --lp-brass-tint: rgb(217 178 104 / 0.14);
-    --lp-brass-tint-strong: rgb(217 178 104 / 0.24);
+    --lp-paper: #12161a;
+    --lp-paper-soft: #171c21;
+    --lp-paper-deep: #20262c;
+    --lp-ink: #eef2f5;
+    --lp-ink-soft: #ffffff;
+    --lp-accent: #96c4e4;
+    --lp-accent-soft: #b9d8ef;
+    --lp-line: rgb(238 242 245 / 0.14);
+    --lp-muted: rgb(238 242 245 / 0.66);
+    --lp-faint: rgb(238 242 245 / 0.52);
+    --lp-card: #191f25;
+    --lp-card-ink: #eef2f5;
+    --lp-accent-tint: rgb(150 196 228 / 0.13);
+    --lp-accent-tint-strong: rgb(150 196 228 / 0.22);
+    --lp-glow: rgb(92 132 172 / 0.2);
 }
 
 html,
@@ -91,31 +93,7 @@ html[lang='bn'] .landing-display-italic {
     font-style: normal;
 }
 
-/* Fine architectural grid behind the hero, faded out towards the fold. */
-.landing-grid {
-    background-image:
-        linear-gradient(to right, var(--lp-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--lp-line) 1px, transparent 1px);
-    background-size: 88px 88px;
-    mask-image: radial-gradient(
-        ellipse 90% 80% at 62% 0%,
-        #000 12%,
-        transparent 74%
-    );
-    -webkit-mask-image: radial-gradient(
-        ellipse 90% 80% at 62% 0%,
-        #000 12%,
-        transparent 74%
-    );
-}
-
-.landing-rule {
-    background: linear-gradient(
-        90deg,
-        var(--lp-brass-soft),
-        rgb(195 157 84 / 0)
-    );
-} /* One-line UI text:
+/* One-line UI text:
    - button/link-button labels never wrap to a second line;
    - table cells never wrap — wide tables scroll horizontally
      inside their existing overflow-x-auto wrappers. */

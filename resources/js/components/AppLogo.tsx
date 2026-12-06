@@ -11,25 +11,54 @@ export interface AppLogoProps {
 }
 
 const sizeMap = {
-    xs: { icon: 'h-6 w-6', rounded: 'rounded-md', text: 'text-xs', sub: 'text-[9px]' },
-    sm: { icon: 'h-8 w-8', rounded: 'rounded-lg', text: 'text-sm font-bold', sub: 'text-[10px]' },
-    md: { icon: 'h-9 w-9', rounded: 'rounded-xl', text: 'text-base font-bold', sub: 'text-xs' },
-    lg: { icon: 'h-12 w-12', rounded: 'rounded-2xl', text: 'text-lg font-extrabold', sub: 'text-xs' },
-    xl: { icon: 'h-16 w-16', rounded: 'rounded-2xl', text: 'text-xl font-extrabold', sub: 'text-sm' },
+    xs: {
+        icon: 'h-6 w-6',
+        rounded: 'rounded-md',
+        text: 'text-xs',
+        sub: 'text-[9px]',
+    },
+    sm: {
+        icon: 'h-8 w-8',
+        rounded: 'rounded-lg',
+        text: 'text-sm font-bold',
+        sub: 'text-[10px]',
+    },
+    md: {
+        icon: 'h-9 w-9',
+        rounded: 'rounded-xl',
+        text: 'text-base font-bold',
+        sub: 'text-xs',
+    },
+    lg: {
+        icon: 'h-12 w-12',
+        rounded: 'rounded-2xl',
+        text: 'text-lg font-extrabold',
+        sub: 'text-xs',
+    },
+    xl: {
+        icon: 'h-16 w-16',
+        rounded: 'rounded-2xl',
+        text: 'text-xl font-extrabold',
+        sub: 'text-sm',
+    },
 };
 
 /**
  * Built-in SVG vector emblem for instant first-paint without network latency.
  *
- * A navy-and-gold academic crest: rising sun behind an open book, framed by a
- * shield. Rendered in the product palette so it sits naturally on the landing
- * page, the sign-in screen, and the dashboard sidebar.
+ * A charcoal-and-steel-blue academic crest: rising sun behind an open book,
+ * framed by a shield. Rendered in the product palette so it sits naturally on
+ * the landing page, the sign-in screen, and the dashboard sidebar.
  */
-export function DefaultLogoEmblem({ className = 'h-9 w-9' }: { className?: string }) {
+export function DefaultLogoEmblem({
+    className = 'h-9 w-9',
+}: {
+    className?: string;
+}) {
     const uid = useId().replace(/[:]/g, '');
-    const navy = `crest-navy-${uid}`;
-    const gold = `crest-gold-${uid}`;
-    const cream = `crest-cream-${uid}`;
+    const shell = `crest-shell-${uid}`;
+    const accent = `crest-accent-${uid}`;
+    const paper = `crest-paper-${uid}`;
 
     return (
         <svg
@@ -40,24 +69,24 @@ export function DefaultLogoEmblem({ className = 'h-9 w-9' }: { className?: strin
             aria-hidden="true"
         >
             <defs>
-                <linearGradient id={navy} x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#1D2150" />
-                    <stop offset="55%" stopColor="#11132E" />
-                    <stop offset="100%" stopColor="#0A0B1C" />
+                <linearGradient id={shell} x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#2A343D" />
+                    <stop offset="55%" stopColor="#171D22" />
+                    <stop offset="100%" stopColor="#0B0F12" />
                 </linearGradient>
-                <linearGradient id={gold} x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#EBD48C" />
-                    <stop offset="45%" stopColor="#B8912F" />
-                    <stop offset="100%" stopColor="#8A671C" />
+                <linearGradient id={accent} x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#C3DDF2" />
+                    <stop offset="45%" stopColor="#6FA3CC" />
+                    <stop offset="100%" stopColor="#3D6E9B" />
                 </linearGradient>
-                <linearGradient id={cream} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#FCF8EE" />
-                    <stop offset="100%" stopColor="#E8DDC4" />
+                <linearGradient id={paper} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#F6FAFD" />
+                    <stop offset="100%" stopColor="#DCE8F1" />
                 </linearGradient>
             </defs>
 
-            {/* Navy squircle */}
-            <rect width="512" height="512" rx="116" fill={`url(#${navy})`} />
+            {/* Charcoal squircle */}
+            <rect width="512" height="512" rx="116" fill={`url(#${shell})`} />
             <rect
                 x="14"
                 y="14"
@@ -65,7 +94,7 @@ export function DefaultLogoEmblem({ className = 'h-9 w-9' }: { className?: strin
                 height="484"
                 rx="104"
                 fill="none"
-                stroke={`url(#${gold})`}
+                stroke={`url(#${accent})`}
                 strokeOpacity="0.5"
                 strokeWidth="2.5"
             />
@@ -76,7 +105,7 @@ export function DefaultLogoEmblem({ className = 'h-9 w-9' }: { className?: strin
                 height="458"
                 rx="93"
                 fill="none"
-                stroke="#B8912F"
+                stroke="#6FA3CC"
                 strokeOpacity="0.2"
                 strokeWidth="1.5"
             />
@@ -84,21 +113,21 @@ export function DefaultLogoEmblem({ className = 'h-9 w-9' }: { className?: strin
             {/* Shield */}
             <path
                 d="M256 74 L404 130 V258 C404 344 338 404 256 434 C174 404 108 344 108 258 V130 Z"
-                fill="#161A3C"
-                stroke={`url(#${gold})`}
+                fill="#171D22"
+                stroke={`url(#${accent})`}
                 strokeWidth="7"
                 strokeLinejoin="round"
             />
             <path
                 d="M256 93 L387 142 V258 C387 333 330 387 256 415 C182 387 125 333 125 258 V142 Z"
                 fill="none"
-                stroke="#B8912F"
+                stroke="#6FA3CC"
                 strokeOpacity="0.32"
                 strokeWidth="2"
             />
 
             {/* Rising sun */}
-            <g stroke={`url(#${gold})`} strokeWidth="6" strokeLinecap="round">
+            <g stroke={`url(#${accent})`} strokeWidth="6" strokeLinecap="round">
                 <line x1="256" y1="168" x2="256" y2="148" />
                 <line x1="289" y1="179" x2="298" y2="161" />
                 <line x1="313" y1="203" x2="330" y2="194" />
@@ -109,13 +138,13 @@ export function DefaultLogoEmblem({ className = 'h-9 w-9' }: { className?: strin
                 <line x1="190" y1="236" x2="171" y2="236" />
                 <line x1="199" y1="269" x2="182" y2="278" />
             </g>
-            <circle cx="256" cy="236" r="53" fill={`url(#${gold})`} />
+            <circle cx="256" cy="236" r="53" fill={`url(#${accent})`} />
             <circle
                 cx="256"
                 cy="236"
                 r="53"
                 fill="none"
-                stroke="#FBEFC6"
+                stroke="#D9EBF8"
                 strokeOpacity="0.45"
                 strokeWidth="2"
             />
@@ -123,19 +152,24 @@ export function DefaultLogoEmblem({ className = 'h-9 w-9' }: { className?: strin
             {/* Top star */}
             <path
                 d="M256 96 L261 107 L272 112 L261 117 L256 128 L251 117 L240 112 L251 107 Z"
-                fill={`url(#${gold})`}
+                fill={`url(#${accent})`}
             />
 
             {/* Open book */}
             <path
                 d="M256 320 C228 306 188 302 154 310 L154 362 C188 354 228 358 256 372 Z"
-                fill={`url(#${cream})`}
+                fill={`url(#${paper})`}
             />
             <path
                 d="M256 320 C284 306 324 302 358 310 L358 362 C324 354 284 358 256 372 Z"
-                fill={`url(#${cream})`}
+                fill={`url(#${paper})`}
             />
-            <g stroke="#B8912F" strokeOpacity="0.5" strokeWidth="3" strokeLinecap="round">
+            <g
+                stroke="#6FA3CC"
+                strokeOpacity="0.5"
+                strokeWidth="3"
+                strokeLinecap="round"
+            >
                 <line x1="178" y1="329" x2="232" y2="333" />
                 <line x1="178" y1="343" x2="232" y2="347" />
                 <line x1="280" y1="333" x2="334" y2="329" />
@@ -143,13 +177,13 @@ export function DefaultLogoEmblem({ className = 'h-9 w-9' }: { className?: strin
             </g>
             <path
                 d="M256 318 V372"
-                stroke={`url(#${gold})`}
+                stroke={`url(#${accent})`}
                 strokeWidth="6"
                 strokeLinecap="round"
             />
             <path
                 d="M154 375 C196 365 228 369 256 381 C284 369 316 365 358 375"
-                stroke="#B8912F"
+                stroke="#6FA3CC"
                 strokeOpacity="0.55"
                 strokeWidth="3"
                 strokeLinecap="round"
@@ -159,7 +193,7 @@ export function DefaultLogoEmblem({ className = 'h-9 w-9' }: { className?: strin
             {/* Base diamond */}
             <path
                 d="M256 392 L266 404 L256 416 L246 404 Z"
-                fill={`url(#${gold})`}
+                fill={`url(#${accent})`}
             />
         </svg>
     );
@@ -191,23 +225,31 @@ export default function AppLogo({
             />
         ) : (
             <DefaultLogoEmblem
-                className={`${sizeCfg.icon} ${sizeCfg.rounded} shrink-0 shadow-md shadow-accent-950/20`}
+                className={`${sizeCfg.icon} ${sizeCfg.rounded} shrink-0 shadow-md shadow-slate-900/25`}
             />
         );
 
     if (!withText) {
-        return <div className={`inline-flex items-center ${className}`}>{mark}</div>;
+        return (
+            <div className={`inline-flex items-center ${className}`}>
+                {mark}
+            </div>
+        );
     }
 
     return (
         <div className={`inline-flex items-center gap-3 ${className}`}>
             {mark}
             <div className="min-w-0">
-                <span className={`block truncate tracking-tight text-slate-900 dark:text-white ${sizeCfg.text} ${textClassName}`}>
+                <span
+                    className={`block truncate tracking-tight text-slate-900 dark:text-white ${sizeCfg.text} ${textClassName}`}
+                >
                     {name}
                 </span>
                 {subtitle && (
-                    <span className={`block truncate font-medium text-slate-500 dark:text-slate-400 ${sizeCfg.sub}`}>
+                    <span
+                        className={`block truncate font-medium text-slate-500 dark:text-slate-400 ${sizeCfg.sub}`}
+                    >
                         {subtitle}
                     </span>
                 )}
