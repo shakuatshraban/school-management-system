@@ -100,9 +100,9 @@ export default function Landing({ stats }: LandingProps) {
         { value: 1, label: t('landing.value_record') },
     ];
 
-    const demoHref = school.email
-        ? `mailto:${school.email}?subject=${encodeURIComponent(t('landing.demo_subject'))}`
-        : '#contact';
+    // "Book a demo" opens the sign-in screen with the demo accounts expanded,
+    // so the visitor can step into a real role instead of hitting a mail client.
+    const demoHref = '/login?demo=1';
 
     const recordNo = `${formatNumber(currentYear)}/${formatNumber('0640')}`;
 
@@ -254,7 +254,10 @@ export default function Landing({ stats }: LandingProps) {
             </header>
 
             {/* Hero */}
-            <section id="overview" className="relative overflow-hidden">
+            <section
+                id="overview"
+                className="relative scroll-mt-24 overflow-hidden"
+            >
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0"
@@ -298,7 +301,7 @@ export default function Landing({ stats }: LandingProps) {
                             className="landing-rise mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
                             style={{ animationDelay: '150ms' }}
                         >
-                            <a
+                            <Link
                                 href={demoHref}
                                 className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--lp-ink)] px-6 text-sm font-semibold text-[var(--lp-paper-soft)] transition hover:-translate-y-0.5 hover:bg-[var(--lp-ink-soft)] focus:ring-2 focus:ring-[var(--lp-accent)] focus:ring-offset-2 focus:ring-offset-[var(--lp-paper)] focus:outline-none active:translate-y-0"
                             >
@@ -307,7 +310,7 @@ export default function Landing({ stats }: LandingProps) {
                                     name="arrow-right"
                                     className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                                 />
-                            </a>
+                            </Link>
                             <a
                                 href="#modules"
                                 className="group inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] px-6 text-sm font-semibold text-[var(--lp-ink)] transition hover:border-[var(--lp-accent)] hover:bg-[var(--lp-accent-tint)]"
@@ -879,7 +882,7 @@ export default function Landing({ stats }: LandingProps) {
                                 </p>
                             </div>
                             <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-                                <a
+                                <Link
                                     href={demoHref}
                                     className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--lp-night-ink)] px-6 text-sm font-semibold text-[#14181c] transition hover:-translate-y-0.5 hover:bg-white active:translate-y-0"
                                 >
@@ -888,7 +891,7 @@ export default function Landing({ stats }: LandingProps) {
                                         name="arrow-right"
                                         className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                                     />
-                                </a>
+                                </Link>
                                 <Link
                                     href="/login"
                                     className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/15 px-6 text-sm font-semibold text-[var(--lp-night-ink)] transition hover:border-[#7fb0d4]/60 hover:bg-white/[0.04]"

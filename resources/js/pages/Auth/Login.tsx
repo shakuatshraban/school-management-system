@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { useI18n } from '@/composables/useI18n';
 import AppIcon from '@/components/AppIcon';
@@ -97,8 +97,17 @@ export default function Login() {
         error: (props.flash as { error?: string | null })?.error ?? null,
     };
 
+    const demoRequested = (() => {
+        const query = page.url.split('?')[1] ?? '';
+        return new URLSearchParams(query).get('demo') === '1';
+    })();
+
     const [showPassword, setShowPassword] = useState(false);
-    const [showDemoAccounts, setShowDemoAccounts] = useState(false);
+    const [showDemoAccounts, setShowDemoAccounts] = useState(demoRequested);
+
+    useEffect(() => {
+        setShowDemoAccounts(demoRequested);
+    }, [demoRequested]);
 
     const { data, setData, post, processing, errors } = useForm({
         phone: '',
@@ -512,6 +521,8 @@ export default function Login() {
                                 onClick={() =>
                                     setShowDemoAccounts(!showDemoAccounts)
                                 }
+                                aria-expanded={showDemoAccounts}
+                                aria-controls="demo-accounts"
                                 className="flex w-full items-center justify-between text-xs font-medium text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
                             >
                                 <span>{t('auth.quick_demo_accounts')}</span>
@@ -526,7 +537,10 @@ export default function Login() {
                             </button>
 
                             {showDemoAccounts && (
-                                <div className="mt-3 grid grid-cols-2 gap-2">
+                                <div
+                                    id="demo-accounts"
+                                    className="mt-3 grid grid-cols-2 gap-2"
+                                >
                                     {demoAccounts.map((demo) => {
                                         const isSelected =
                                             data.phone === demo.phone;

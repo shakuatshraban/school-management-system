@@ -138,7 +138,6 @@ return [
         'hero_badge' => 'Bangla & English',
         'hero_note' => 'Any device · Role-based access · No installation',
         'demo_school' => 'Demo school',
-        'demo_subject' => 'Demo request — Pathshala SMS',
         'value_modules' => 'Modules',
         'value_roles' => 'Role portals',
         'value_languages' => 'Languages',
